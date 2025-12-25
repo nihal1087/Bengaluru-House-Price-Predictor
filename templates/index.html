@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="card shadow-lg" style="width: 100%; margin-top: 50px; max-width: 800px;">
+      <div class="card-header text-center bg-primary text-white">
+        <h2>Bengaluru House Price Predictor</h2>
+      </div>
+      <div class="card-body bg-light">
+        <form id="predictForm" method="post">
+          <div class="row g-3">
+            <div class="col-md-6 form-group">
+              <label class="form-label"><b>Select the Location:</b></label>
+              <select class="form-control" name="location" id="location" required>
+                {% for location in locations %}
+                <option value="{{ location }}">{{ location }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-md-6 form-group">
+              <label class="form-label"><b>Enter the BHK:</b></label>
+              <input type="number" class="form-control" id="bhk" name="bhk" placeholder="Enter BHK" required />
+            </div>
+
+            <div class="col-md-6 form-group">
+              <label class="form-label"><b>Enter Number of Bathrooms:</b></label>
+              <input type="number" class="form-control" id="bath" name="bath" placeholder="Enter Number of Bathrooms" required />
+            </div>
+
+            <div class="col-md-6 form-group">
+              <label class="form-label"><b>Enter Square Feet:</b></label>
+              <input type="number" class="form-control" id="total_sqft" name="total_sqft" placeholder="Enter Square Feet" required />
+            </div>
+          </div>
+
+          <div class="col-md-12 mt-4">
+            <button class="btn btn-success form-control" type="submit">Predict Price</button>
+          </div>
+        </form>
+
+        <br />
+        <div class="col-md-12 text-center">
+          <h3><span id="prediction" class="text-success"></span></h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript to handle prediction -->
+<script>
+  document.getElementById('predictForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent form submission
+
+    var fd = new FormData(this);
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/predict', true);
+    document.getElementById("prediction").innerHTML = "Wait Predicting Price!......";
+
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState == XMLHttpRequest.DONE) {
+        document.getElementById('prediction').innerHTML = "Prediction: ₹ " + xhr.responseText;
+      }
+    };
+
+    xhr.send(fd);
+  });
+</script>
+{% endblock %}
